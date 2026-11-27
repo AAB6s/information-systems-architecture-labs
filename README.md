@@ -1,5 +1,5 @@
-# AutoLoc — TP07
+# AutoLoc — TP08
 
-Atelier 7 : cinq services d'affectation Spring Data JPA avec DTO et controleurs REST.
+Atelier 8 : planificateurs des contrats (lundi-vendredi à 07:00) et des fins de location (chaque jour à 01:00), fuseau Africa/Tunis.
 
 Tests : `mvn clean verify` (profil `demo` avec H2).
