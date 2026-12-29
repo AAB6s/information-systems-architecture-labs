@@ -1,53 +1,29 @@
-# AutoLoc API
+# AutoLoc — TP03 · Spring Data JPA et services
 
-A Spring Boot project for the AutoLoc vehicle rental workshops. TP03 adds the Spring Data JPA repository layer.
+Neuf [repositories](src/main/java/tn/esprit/autoloc/repository) `JpaRepository<Entité, Long>` et neuf [services](src/main/java/tn/esprit/autoloc/service). Client et Contrat couvrent les cinq opérations CRUD demandées. Les autres services exposent la lecture.
 
-## Overview
+## Compiler et lancer
 
-Each entity has an interface in `tn.esprit.autoloc.repository`. Spring Data provides the implementations when the application starts.
+Java 17, Maven et MySQL. Pour MySQL sur le port 3307, avec la base `autoloc_db` :
 
-## Main Features
-
-- Nine repositories extending `JpaRepository<Entity, Long>`.
-- CRUD, lists, sorting, pagination, and flush through Spring Data JPA.
-- Repository choices and code quality findings in `docs/repository-notes.md`.
-
-## Tech Stack
-
-- Java 17
-- Spring Boot 3.1.3
-- Maven
-- Spring Data JPA and MySQL
-- Lombok
-
-## Project Structure
-
-```text
-src/main/java/tn/esprit/autoloc/
-  domain/          Entities and enums
-  repository/      Spring Data JPA interfaces
-  AutolocApiApplication.java
-src/main/resources/application.properties
-docs/repository-notes.md
-```
-
-## Run Locally
-
-Set `AUTOLOC_DB_PASSWORD` to your MySQL root password, then run:
-
-```bash
-mvn spring-boot:run
-```
-
-MySQL uses `localhost:3307` and the `autoloc_db` database on this PC.
-
-## Useful Commands
-
-```bash
+~~~powershell
+$env:AUTOLOC_DB_PASSWORD = "<mot de passe MySQL local>"
 mvn clean verify
-mvn spring-boot:run
-```
+java -jar target/autoloc-api-0.0.1-SNAPSHOT.jar --server.port=8081
+~~~
 
-## Purpose
+Pour une autre instance, utiliser `SPRING_DATASOURCE_URL` et `SPRING_DATASOURCE_USERNAME`.
 
-TP03 provides database access through Spring Data JPA and verifies that the application detects all nine repositories.
+Le build exécute [les deux parcours CRUD](src/test/java/tn/esprit/autoloc/Atelier3CrudIntegrationTest.java) sur H2. Le démarrage de l’application utilise MySQL.
+
+## À montrer
+
+- Au démarrage, le journal affiche `Found 9 JPA repository interfaces`.
+- Dérouler pour Client et Contrat la création, la recherche par ID, la liste, la modification et la suppression dans les tests.
+- Ouvrir [les notes Repository](docs/repository-notes.md). La remise originale comportait aussi une capture de l’analyse SonarQube for IDE.
+
+## Captures
+
+- [Neuf repositories détectés et deux parcours CRUD réussis](docs/screenshots/01-validation.png)
+
+Les captures SonarQube for IDE de la remise initiale sont à reprendre dans IntelliJ.

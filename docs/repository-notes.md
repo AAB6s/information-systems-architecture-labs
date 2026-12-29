@@ -30,3 +30,10 @@ All nine interfaces extend `JpaRepository<Entity, Long>` so each entity has CRUD
 The application detected one repository after the initial `CrudRepository` step and nine with the final interfaces. A temporary local check created, read, updated, and deleted a contract. `mvn clean verify` passed. No demo or test code was added to the project.
 
 SonarQube for IDE analyzed 24 Java files and reported 0 issues and 0 security hotspots. The worksheet asks for three corrected anomalies, but the analysis produced no findings to correct.
+
+## Validation des services
+
+Les neuf interfaces et leurs implémentations se trouvent dans `service/`.
+Contrat et Client couvrent création, lecture par ID, liste, mise à jour et suppression.
+Les sept autres services couvrent la lecture. Les deux parcours CRUD sont exécutés par
+`Atelier3CrudIntegrationTest` sur une base H2 isolée.
