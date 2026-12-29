@@ -19,10 +19,13 @@ Pour une autre instance, utiliser `SPRING_DATASOURCE_URL` et `SPRING_DATASOURCE_
 - L’injection via `@RequiredArgsConstructor`, les champs `final`, `@Service` et [l’exception métier](src/main/java/tn/esprit/autoloc/exception/ResourceNotFoundException.java).
 - Dans `ContratServiceImpl`, la garde sur l’ID à la création, l’exception en cas d’absence et la mise à jour de l’entité chargée.
 - Le résultat de `mvn clean`, le démarrage MySQL et la détection des neuf repositories.
-- Les analyses IDE de `service` et `exception` et les [notes A à E](docs/service-notes.md). Pour reproduire les expériences Sonar, effectuer les changements temporaires dans une copie de travail et restaurer le code après la vérification.
+- Ouvrir [les notes de l’atelier](docs/service-notes.md).
 
 ## Captures
 
 - [Démarrage MySQL, neuf repositories et appels aux neuf contrôleurs](docs/screenshots/01-validation.png)
-
-Les captures SonarQube for IDE de la remise initiale sont à reprendre dans IntelliJ.
+- [Analyse SonarQube for IDE du package service](docs/screenshots/01-sonar-services.png)
+- [Analyse SonarQube for IDE du package exception](docs/screenshots/02-sonar-exceptions.png)
+- [Exécution de mvn clean](docs/screenshots/03-maven-clean.png)
+- [Démarrage sur MySQL](docs/screenshots/04-demarrage-mysql-test.jpg)
+- [Détection de neuf repositories dans IntelliJ](docs/screenshots/05-neuf-repositories-mysql-test.jpg)
