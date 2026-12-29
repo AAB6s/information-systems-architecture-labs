@@ -32,9 +32,11 @@
           "script": {
             "type": "text/javascript",
             "exec": [
-              "pm.response.to.have.status(201);",
-              "pm.environment.set(\"idAgence\", pm.response.json().idAgence);",
-              "pm.expect(pm.response.json()).not.to.have.property(\"vehicules\");"
+              "pm.test(\"Créer une agence\", function () {",
+              "    pm.response.to.have.status(201);",
+              "    pm.environment.set(\"idAgence\", pm.response.json().idAgence);",
+              "    pm.expect(pm.response.json()).not.to.have.property(\"vehicules\");",
+              "});"
             ]
           }
         }
@@ -67,8 +69,10 @@
           "script": {
             "type": "text/javascript",
             "exec": [
-              "pm.response.to.have.status(400);",
-              "pm.expect(pm.response.json().erreurs).to.have.property(\"nom\");"
+              "pm.test(\"Refuser un nom vide\", function () {",
+              "    pm.response.to.have.status(400);",
+              "    pm.expect(pm.response.json().erreurs).to.have.property(\"nom\");",
+              "});"
             ]
           }
         }
@@ -101,8 +105,10 @@
           "script": {
             "type": "text/javascript",
             "exec": [
-              "pm.response.to.have.status(201);",
-              "pm.environment.set(\"idClient\", pm.response.json().idClient);"
+              "pm.test(\"Créer un client\", function () {",
+              "    pm.response.to.have.status(201);",
+              "    pm.environment.set(\"idClient\", pm.response.json().idClient);",
+              "});"
             ]
           }
         }
@@ -135,8 +141,10 @@
           "script": {
             "type": "text/javascript",
             "exec": [
-              "pm.response.to.have.status(400);",
-              "pm.expect(pm.response.json().erreurs).to.have.property(\"email\");"
+              "pm.test(\"Refuser un email invalide\", function () {",
+              "    pm.response.to.have.status(400);",
+              "    pm.expect(pm.response.json().erreurs).to.have.property(\"email\");",
+              "});"
             ]
           }
         }
@@ -169,8 +177,10 @@
           "script": {
             "type": "text/javascript",
             "exec": [
-              "pm.response.to.have.status(201);",
-              "pm.environment.set(\"idEquipement\", pm.response.json().idEquipement);"
+              "pm.test(\"Créer un équipement\", function () {",
+              "    pm.response.to.have.status(201);",
+              "    pm.environment.set(\"idEquipement\", pm.response.json().idEquipement);",
+              "});"
             ]
           }
         }
@@ -203,9 +213,11 @@
           "script": {
             "type": "text/javascript",
             "exec": [
-              "pm.response.to.have.status(201);",
-              "pm.environment.set(\"idVehicule\", pm.response.json().idVehicule);",
-              "pm.expect(pm.response.json()).not.to.have.property(\"agence\");"
+              "pm.test(\"Créer un véhicule\", function () {",
+              "    pm.response.to.have.status(201);",
+              "    pm.environment.set(\"idVehicule\", pm.response.json().idVehicule);",
+              "    pm.expect(pm.response.json()).not.to.have.property(\"agence\");",
+              "});"
             ]
           }
         }
@@ -224,8 +236,10 @@
           "script": {
             "type": "text/javascript",
             "exec": [
-              "pm.response.to.have.status(200);",
-              "pm.expect(pm.response.json()).to.have.property(\"agenceId\");"
+              "pm.test(\"Lire le véhicule DTO\", function () {",
+              "    pm.response.to.have.status(200);",
+              "    pm.expect(pm.response.json()).to.have.property(\"agenceId\");",
+              "});"
             ]
           }
         }
@@ -258,8 +272,10 @@
           "script": {
             "type": "text/javascript",
             "exec": [
-              "pm.response.to.have.status(201);",
-              "pm.environment.set(\"idReservation\", pm.response.json().idReservation);"
+              "pm.test(\"Créer une réservation\", function () {",
+              "    pm.response.to.have.status(201);",
+              "    pm.environment.set(\"idReservation\", pm.response.json().idReservation);",
+              "});"
             ]
           }
         }
@@ -292,9 +308,11 @@
           "script": {
             "type": "text/javascript",
             "exec": [
-              "pm.response.to.have.status(201);",
-              "pm.environment.set(\"idContrat\", pm.response.json().idContrat);",
-              "pm.environment.set(\"idPaiement\", pm.response.json().paiements[0].idPaiement);"
+              "pm.test(\"Créer un contrat et son paiement\", function () {",
+              "    pm.response.to.have.status(201);",
+              "    pm.environment.set(\"idContrat\", pm.response.json().idContrat);",
+              "    pm.environment.set(\"idPaiement\", pm.response.json().paiements[0].idPaiement);",
+              "});"
             ]
           }
         }
@@ -313,8 +331,10 @@
           "script": {
             "type": "text/javascript",
             "exec": [
-              "pm.response.to.have.status(200);",
-              "pm.expect(pm.response.json()).to.have.property(\"contratId\");"
+              "pm.test(\"Lire un paiement DTO\", function () {",
+              "    pm.response.to.have.status(200);",
+              "    pm.expect(pm.response.json()).to.have.property(\"contratId\");",
+              "});"
             ]
           }
         }
@@ -347,7 +367,9 @@
           "script": {
             "type": "text/javascript",
             "exec": [
-              "pm.response.to.have.status(404);"
+              "pm.test(\"Référence absente\", function () {",
+              "    pm.response.to.have.status(404);",
+              "});"
             ]
           }
         }

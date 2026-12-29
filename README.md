@@ -1,30 +1,32 @@
-# AutoLoc — TP08
+# AutoLoc — TP08 · Scheduler
 
-Atelier 8 : planificateurs des contrats (lundi-vendredi à 07:00) et des fins de location (chaque jour à 01:00), fuseau Africa/Tunis.
+| Service | Planification Africa/Tunis | Effet |
+| --- | --- | --- |
+| [ContratSchedulerService](src/main/java/tn/esprit/autoloc/service/ContratSchedulerService.java) | Du lundi au vendredi à 07 h | Identifie et journalise les contrats qui arrivent à échéance dans les 48 h. |
+| [VehiculeSchedulerService](src/main/java/tn/esprit/autoloc/service/VehiculeSchedulerService.java) | Tous les jours à 01 h | Clôture les locations expirées et rend le véhicule disponible s’il peut être libéré. |
 
-Tests : `mvn clean verify` (profil `demo` avec H2).
+La date de fin est inclusive. Un véhicule encore loué ou en maintenance garde son statut.
 
-## Recherches métier
+## Compiler et vérifier
 
-Swagger : http://localhost:18091/api/swagger-ui/index.html (groupe de routes « TP08 - Recherches »).
+~~~powershell
+mvn clean verify
+mvn "-Dtest=Atelier8SchedulerIntegrationTest" test
+java -jar target/autoloc-api-0.0.1-SNAPSHOT.jar --spring.profiles.active=demo --server.port=18088
+~~~
 
-Pour créer les données de démonstration dans H2 :
+## À montrer
 
-```powershell
-mvn "-DskipTests" package
-java -jar target/autoloc-api-0.0.1-SNAPSHOT.jar --spring.profiles.active=demo,recherches-demo --server.port=18091
-```
+- Les deux annotations `@Scheduled`, avec leur expression cron et leur fuseau.
+- [Les tests](src/test/java/tn/esprit/autoloc/Atelier8SchedulerIntegrationTest.java) démontrent la sélection des contrats à moins de 48 h et l’état des réservations et véhicules après clôture.
+- Les requêtes Keyword et JPQL ont leur parcours sur [TP09](https://github.com/AAB6s/information-systems-architecture-labs/tree/tp09).
 
-Toutes les routes commencent par `/api/recherches`.
+## Captures
 
-| Type | GET | Paramètres |
-|---|---|---|
-| Keyword | /contrats/client | nom, prenom |
-| Keyword | /reservations/client-vehicule | clientId, vehiculeId, debut, fin |
-| Keyword | /agences/montant | montant |
-| JPQL | /vehicules/disponibles | ville, categorie, debut, fin |
-| JPQL | /agences/chiffre-affaires | Aucun |
-| JPQL | /contrats/echeances | heures |
-| JPQL | /clients/top5 | Aucun |
-
-Les intervalles de dates sont inclusifs. Une réservation annulée ne bloque pas la disponibilité. Les échéances sont interprétées à la fin du jour de réservation en heure de Tunis.
+- [Code du cron contrats à 07 h](docs/screenshots/TP08_01_Contrats_07h.png)
+- [Code du cron locations à 01 h](docs/screenshots/TP08_03_Vehicules_01h.png)
+- [Code de sélection des contrats à 48 h](docs/screenshots/TP08_02_Contrats_48h.png)
+- [Code de clôture des locations](docs/screenshots/TP08_04_Locations_terminees.png)
+- [Exécution du scénario contrats à 48 h](docs/screenshots/01-contrats-48h.png)
+- [Exécution du scénario avant et après clôture des locations](docs/screenshots/02-locations-01h.png)
+- [Horaires, tests Maven et démarrage du profil demo](docs/screenshots/08-verification-maven.png)
