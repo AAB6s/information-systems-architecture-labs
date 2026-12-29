@@ -20,10 +20,10 @@ Le build exécute [les deux parcours CRUD](src/test/java/tn/esprit/autoloc/Ateli
 
 - Au démarrage, le journal affiche `Found 9 JPA repository interfaces`.
 - Dérouler pour Client et Contrat la création, la recherche par ID, la liste, la modification et la suppression dans les tests.
-- Ouvrir [les notes Repository](docs/repository-notes.md). La remise originale comportait aussi une capture de l’analyse SonarQube for IDE.
+- Ouvrir [les notes Repository](docs/repository-notes.md).
 
 ## Captures
 
 - [Neuf repositories détectés et deux parcours CRUD réussis](docs/screenshots/01-validation.png)
-
-Les captures SonarQube for IDE de la remise initiale sont à reprendre dans IntelliJ.
+- [Analyse SonarQube for IDE de la remise](docs/screenshots/TP03-SonarQube.png)
+- [Détection de neuf repositories dans IntelliJ](docs/screenshots/TP03-9-Repositories.png)
