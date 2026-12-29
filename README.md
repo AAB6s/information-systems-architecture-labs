@@ -1,49 +1,25 @@
-# Spring Boot Maven Lab
+# AutoLoc — TP00 · Démarrage Spring Boot et Maven
 
-A small Spring Boot project for the first Information Systems Architecture lab. It covers Maven's build lifecycle and a local MySQL connection.
+Le projet de démarrage `tp-foyer` vérifie Java 17, Maven, Spring Boot et la connexion MySQL.
 
-## Overview
+## Compiler et lancer
 
-TP00 creates a Java 17 application with Maven, Spring Web, Spring Data JPA, Lombok, and the MySQL driver.
+~~~powershell
+java -version
+mvn -version
+$env:TPFOYER_DB_PASSWORD = "<mot de passe MySQL local>"
+mvn clean verify
+java -jar target/tp-foyer-0.0.1-SNAPSHOT.jar
+~~~
 
-## Main Features
+Le port HTTP par défaut est **8081**. MySQL utilise **127.0.0.1:3307** et la base `tpfoyerdb`. Adapter `TPFOYER_DB_URL`, `TPFOYER_DB_USER` ou `SERVER_PORT` si nécessaire. La route `/` répond 404 au démarrage.
 
-- Spring Boot application ready for web endpoints and JPA entities.
-- MySQL settings with the password supplied through an environment variable.
-- Maven lifecycle practice: clean, compile, package, and install.
+## À montrer
 
-## Tech Stack
+- La version Java et le résultat de Maven.
+- La connexion du pool Hikari à MySQL et le démarrage de `TpFoyerApplication`.
+- [Paramètres Spring](src/main/resources/application.properties) et [dépendances Maven](pom.xml).
 
-Java 17 · Spring Boot 3.1.3 · Maven · Spring Web · Spring Data JPA · Hibernate · MySQL · Lombok
+## Captures
 
-## Project Structure
-
-```text
-pom.xml                               Maven build and dependencies
-src/main/java/tn/esprit/tpfoyer/      Spring Boot entry point
-src/main/resources/                  Application settings
-```
-
-## Run Locally
-
-Start MySQL and create `tpfoyerdb`. On this PC, MySQL uses port `3307` and the app uses `8081`. In PowerShell, set the database password, then run:
-
-```powershell
-$env:TPFOYER_DB_PASSWORD = "your-local-mysql-password"
-mvn spring-boot:run
-```
-
-Set `TPFOYER_DB_URL`, `TPFOYER_DB_USER`, or `SERVER_PORT` if your setup differs. No API endpoint is defined yet, so `/` returns 404.
-
-## Useful Commands
-
-```bash
-mvn clean
-mvn compile
-mvn -DskipTests package
-mvn -DskipTests install
-```
-
-## Purpose
-
-Practice creating a Spring Boot Maven project and running the main build stages before adding entities and APIs in later labs.
+- [Java, compilation Maven et démarrage MySQL](docs/screenshots/01-validation.png)
