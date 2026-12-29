@@ -13,7 +13,7 @@ import tn.esprit.autoloc.web.dto.*;
 
 @RestController
 @RequestMapping("/recherches")
-@Tag(name = "TP08 - Recherches")
+@Tag(name = "TP09 - Recherches")
 @RequiredArgsConstructor
 public class RechercheController {
     private final RechercheService service;

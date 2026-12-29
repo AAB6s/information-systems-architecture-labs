@@ -26,16 +26,25 @@ public class RechercheDemo implements CommandLineRunner {
         agence.setNom("AutoLoc Tunis");
         agence.setVille("Tunis");
         agences.save(agence);
-        Vehicule reserve = vehicule(agence, "TP08-RESERVE");
-        vehicule(agence, "TP08-LIBRE");
+        Vehicule reserve = vehicule(agence, "TP09-RESERVE");
+        vehicule(agence, "TP09-LIBRE");
         Client client = new Client();
         client.setNom("Ben Ali");
         client.setPrenom("Amine");
         client.setEmail("amine@example.test");
-        client.setNumPermis("DEMO-TP08");
+        client.setNumPermis("DEMO-TP09");
         clients.save(client);
         contrat(reservation(client, reserve, jour.minusDays(2), jour.minusDays(1), StatutReservation.TERMINEE), 200, jour);
         contrat(reservation(client, reserve, jour, jour.plusDays(1), StatutReservation.CONFIRMEE), 450, jour);
+        for (int numero = 2; numero <= 6; numero++) {
+            Client autreClient = new Client();
+            autreClient.setNom("Client " + numero);
+            autreClient.setPrenom("Demo");
+            autreClient.setEmail("client" + numero + "@example.test");
+            clients.save(autreClient);
+            reservation(autreClient, reserve, jour.minusDays(4), jour.minusDays(3),
+                    StatutReservation.TERMINEE);
+        }
     }
 
     private Vehicule vehicule(Agence agence, String plaque) {

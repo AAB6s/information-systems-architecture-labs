@@ -1,5 +1,7 @@
 # TP05 — Spring MVC et SpringDoc
 
+Cette note décrit le contrat REST de [TP05](https://github.com/AAB6s/information-systems-architecture-labs/tree/tp05). Pour le format DTO et la collection compatibles avec cette branche, consulter [le README](../README.md).
+
 ## A. Endpoints
 
 Le préfixe `/api` est défini une seule fois par `server.servlet.context-path`. Les contrôleurs dépendent des interfaces de service, injectées par constructeur.
@@ -78,7 +80,7 @@ Exemple : Postman vérifie que PUT conserve les deux paiements puis que DELETE l
 
 Spring Boot 3.5.16 et SpringDoc 2.8.17 suivent la [matrice de compatibilité SpringDoc](https://springdoc.org/v2/#what-is-the-compatibility-matrix-of-springdoc-openapi-with-spring-boot) et la branche 2.8.x demandée.
 
-Pour la vérification locale, Oracle occupe 8080 : l'application est lancée sur 8081 et `postman/local.postman_environment.json` utilise `baseUrl = http://localhost:8081`. Le port Spring Boot par défaut reste 8080.
+Pour la vérification locale, Oracle occupe 8080 : l'application est lancée sur 8081 et [l’environnement TP05](https://github.com/AAB6s/information-systems-architecture-labs/blob/tp05/postman/local.postman_environment.json) utilise `baseUrl = http://localhost:8081`. Le port Spring Boot par défaut reste 8080.
 
 ## D. Anomalies SonarQube
 
