@@ -1,0 +1,11 @@
+GET /api/agences/1 -> 200
+2026-12-29T21:47:36.433+01:00  INFO 15136 --- [autoloc-api] [.1-18910-exec-4] t.e.autoloc.aspect.ServiceLoggingAspect  : [AOP BEFORE] AgenceServiceImpl.findById(..)
+2026-12-29T21:47:36.486+01:00  INFO 15136 --- [autoloc-api] [.1-18910-exec-4] t.e.autoloc.aspect.ServiceLoggingAspect  : [AOP AFTER_RETURNING] AgenceServiceImpl.findById(..)
+2026-12-29T21:47:36.486+01:00  INFO 15136 --- [autoloc-api] [.1-18910-exec-4] t.e.autoloc.aspect.ServiceLoggingAspect  : [AOP AFTER] AgenceServiceImpl.findById(..)
+2026-12-29T21:47:36.486+01:00  INFO 15136 --- [autoloc-api] [.1-18910-exec-4] t.e.autoloc.aspect.ServiceLoggingAspect  : [AOP AROUND] AgenceServiceImpl.findById(..) duree=54 ms
+
+GET /api/agences/999999 -> 404
+2026-12-29T21:47:37.330+01:00  INFO 15136 --- [autoloc-api] [.1-18910-exec-5] t.e.autoloc.aspect.ServiceLoggingAspect  : [AOP BEFORE] AgenceServiceImpl.findById(..)
+2026-12-29T21:47:37.331+01:00  WARN 15136 --- [autoloc-api] [.1-18910-exec-5] t.e.autoloc.aspect.ServiceLoggingAspect  : [AOP AFTER_THROWING] AgenceServiceImpl.findById(..) exception=ResourceNotFoundException
+2026-12-29T21:47:37.332+01:00  INFO 15136 --- [autoloc-api] [.1-18910-exec-5] t.e.autoloc.aspect.ServiceLoggingAspect  : [AOP AFTER] AgenceServiceImpl.findById(..)
+2026-12-29T21:47:37.332+01:00  INFO 15136 --- [autoloc-api] [.1-18910-exec-5] t.e.autoloc.aspect.ServiceLoggingAspect  : [AOP AROUND] AgenceServiceImpl.findById(..) duree=2 ms
